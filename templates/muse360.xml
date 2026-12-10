@@ -51,7 +51,7 @@ Note: Muse 360 application code is licensed under PolyForm Noncommercial 1.0.0 (
 3. Permissions:
    This template passes --user 99:100 so Muse 360 runs as Unraid's standard nobody:users account and creates files cleanly on your appdata and media shares.</Requires>
   <ExtraSearchTerms>muse 360 muse360 arr sonarr radarr lidarr seerr overseerr jellyseerr tautulli plex jellyfin emby plexamp movies tv music anime flac quality collections requests analytics media manager homelab</ExtraSearchTerms>
-  <Changes>### 2026-12-09 (v0.1.254)
+  <Changes>2026-12-09 (v0.1.254)
 - Initial Unraid Community Applications release for Muse 360 v0.1.254.
 - Multi-arch GHCR container image (linux/amd64 and linux/arm64) with bundled postgresql17-client (pg_dump/pg_restore backups), ffmpeg/ffprobe (MediaInfo), chromaprint (fpcalc acoustic fingerprinting), and tzdata.
 - Includes Living-Room Cinema UI, Mobile PWA, Library Import v2, Naming Studio 2.0, Streaming QoS throttling, Interactive Subtitle Manager, Franchise auto-sync, redesigned Settings screens, Smart Collections, Watch Analytics, Leaving Soon retention, and Music discography management.</Changes>
