@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <ExtraParams>--user 99:100</ExtraParams>
   <Support>https://github.com/adamtaylor152/muse/issues</Support>
-  <Project>https://muse360.tv</Project>
+  <Project>https://github.com/adamtaylor152/muse</Project>
   <ReadMe>https://raw.githubusercontent.com/adamtaylor152/muse/main/README.md</ReadMe>
   <TemplateURL>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/templates/muse360.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360.png</Icon>
