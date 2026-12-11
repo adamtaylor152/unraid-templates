@@ -203,7 +203,7 @@ Rather than relying on a single brittle upstream ID, Muse 360 assigns every work
 ## Quick Start on Unraid (Community Applications)
 
 1. **Install PostgreSQL 17:** Install a PostgreSQL 17 container (such as `postgres:17-alpine` from Community Applications) and create a `muse` database and user.
-2. **Install Muse360 from Apps:** Search for **Muse360** in Unraid Community Applications (or install directly from [`templates/muse360.xml`](https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/templates/muse360.xml)).
+2. **Install Muse360 from Apps:** Search for **Muse360** in Unraid Community Applications (or install directly from [`templates/muse360.xml`](https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/templates/muse360.xml)). The template always tracks `ghcr.io/adamtaylor152/muse:latest` (multi-arch `amd64`/`arm64`).
 3. **Configure Required Settings:**
    - **`DATABASE_URL`**: `postgres://muse:muse@<unraid-ip>:5432/muse` (migrations run automatically on first boot).
    - **`/media`**: Map your unified root share (e.g. `/mnt/user/data`) containing both downloads and media folders for instant, zero-space atomic hardlinks.
@@ -224,7 +224,7 @@ Rather than relying on a single brittle upstream ID, Muse 360 assigns every work
    ```bash
    docker compose --profile app up -d
    ```
-   Pulls `ghcr.io/adamtaylor152/muse:latest` automatically. Set `MUSE_IMAGE_TAG=0.1.254` to pin a specific release, or append `--build` to build locally from source.
+   Pulls `ghcr.io/adamtaylor152/muse:latest` automatically (if you previously set `MUSE_IMAGE_TAG` in `.env`, remove it or set it to `latest`). Append `--build` to build locally from source.
 
 3. **Open Muse 360:**
    Visit **`http://localhost:4000`** (migrations run automatically).
