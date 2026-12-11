@@ -18,15 +18,6 @@
   <License>PolyForm-Noncommercial-1.0.0</License>
   <Date>2026-12-09</Date>
   <MinVer>6.12</MinVer>
-  <DefaultTagDescription>Latest stable release (multi-arch amd64/arm64, recommended)</DefaultTagDescription>
-  <Branch>
-    <Tag>0.1.254</Tag>
-    <TagDescription>Pinned stable release v0.1.254 (multi-arch amd64/arm64)</TagDescription>
-  </Branch>
-  <Branch>
-    <Tag>main</Tag>
-    <TagDescription>Latest development builds from the main branch</TagDescription>
-  </Branch>
   <Overview>Muse 360 — Movies, TV, and Music. One living-room home.
 
 One clean-room self-hosted platform built in TypeScript (Node + React 19 + PostgreSQL 17) that unifies personal media library management, plain-language Quality Targets, household requests, watch analytics, Smart Collections, and automated space retention into a single container + PostgreSQL 17.
@@ -51,7 +42,10 @@ Note: Muse 360 application code is licensed under PolyForm Noncommercial 1.0.0 (
 3. Permissions:
    This template passes --user 99:100 so Muse 360 runs as Unraid's standard nobody:users account and creates files cleanly on your appdata and media shares.</Requires>
   <ExtraSearchTerms>muse 360 muse360 arr sonarr radarr lidarr seerr overseerr jellyseerr tautulli plex jellyfin emby plexamp movies tv music anime flac quality collections requests analytics media manager homelab</ExtraSearchTerms>
-  <Changes>2026-12-09 (v0.1.254)
+  <Changes>2026-12-11
+- Removed pinned version and development Branch entries so Unraid always installs and pulls ghcr.io/adamtaylor152/muse:latest directly.
+
+2026-12-09 (v0.1.254)
 - Initial Unraid Community Applications release for Muse 360 v0.1.254.
 - Multi-arch GHCR container image (linux/amd64 and linux/arm64) with bundled postgresql17-client (pg_dump/pg_restore backups), ffmpeg/ffprobe (MediaInfo), chromaprint (fpcalc acoustic fingerprinting), and tzdata.
 - Includes Living-Room Cinema UI, Mobile PWA, Library Import v2, Naming Studio 2.0, Streaming QoS throttling, Interactive Subtitle Manager, Franchise auto-sync, redesigned Settings screens, Smart Collections, Watch Analytics, Leaving Soon retention, and Music discography management.</Changes>
