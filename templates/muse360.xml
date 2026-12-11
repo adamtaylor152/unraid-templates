@@ -44,6 +44,7 @@ Note: Muse 360 application code is licensed under PolyForm Noncommercial 1.0.0 (
   <ExtraSearchTerms>muse 360 muse360 arr sonarr radarr lidarr seerr overseerr jellyseerr tautulli plex jellyfin emby plexamp movies tv music anime flac quality collections requests analytics media manager homelab</ExtraSearchTerms>
   <Changes>2026-12-11
 - Removed pinned version and development Branch entries so Unraid always installs and pulls ghcr.io/adamtaylor152/muse:latest directly.
+- Existing installations previously pinned to 0.1.254 or main should edit the container's Repository field in Unraid to ghcr.io/adamtaylor152/muse:latest so updates track latest.
 
 2026-12-09 (v0.1.254)
 - Initial Unraid Community Applications release for Muse 360 v0.1.254.

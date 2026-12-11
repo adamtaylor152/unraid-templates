@@ -224,7 +224,7 @@ Rather than relying on a single brittle upstream ID, Muse 360 assigns every work
    ```bash
    docker compose --profile app up -d
    ```
-   Pulls `ghcr.io/adamtaylor152/muse:latest` automatically. Append `--build` to build locally from source.
+   Pulls `ghcr.io/adamtaylor152/muse:latest` automatically (if you previously set `MUSE_IMAGE_TAG` in `.env`, remove it or set it to `latest`). Append `--build` to build locally from source.
 
 3. **Open Muse 360:**
    Visit **`http://localhost:4000`** (migrations run automatically).
