@@ -7,7 +7,7 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <ExtraParams>--user 99:100</ExtraParams>
+  <ExtraParams/>
   <Support>https://github.com/adamtaylor152/muse/issues</Support>
   <Project>https://github.com/adamtaylor152/muse</Project>
   <ReadMe>https://raw.githubusercontent.com/adamtaylor152/muse/main/README.md</ReadMe>
@@ -16,7 +16,7 @@
   <WebUI>http://[IP]:[PORT:4000]</WebUI>
   <Category>MediaApp:Video MediaApp:Music Downloaders:</Category>
   <License>PolyForm-Noncommercial-1.0.0</License>
-  <Date>2026-12-09</Date>
+  <Date>2026-12-12</Date>
   <MinVer>6.12</MinVer>
   <Overview>Muse 360 — Movies, TV, and Music. One living-room home.
 
@@ -37,12 +37,19 @@ Note: Muse 360 application code is licensed under PolyForm Noncommercial 1.0.0 (
    Install a PostgreSQL 17 container (for example, postgres:17-alpine from Community Applications), create a database and user (e.g. muse / muse), and enter the full connection string in DATABASE_URL. Migrations run automatically on startup.
 
 2. Shared Media &amp; Downloads Path (Recommended for Instant Hardlinks):
-   Map your Unraid media/downloads root share (e.g. /mnt/user/data) to /media (the same root structure used by your download clients and media servers) so imports complete via atomic hardlinks with zero extra disk usage.
+   Map your Unraid media/downloads root share (e.g. /mnt/user/data) to /media (the same /mnt/user root used by your download clients and media servers — avoid mixing /mnt/user and /mnt/cache) so imports complete via atomic hardlinks with zero extra disk usage.
 
-3. Permissions:
-   This template passes --user 99:100 so Muse 360 runs as Unraid's standard nobody:users account and creates files cleanly on your appdata and media shares.</Requires>
+3. 1-Click Docker Auto-Setup (Optional, Temporary):
+   This template mounts /var/run/docker.sock by default so the First-Time Setup Wizard can auto-detect sibling Sonarr, Radarr, Lidarr, Prowlarr, Jackett, Plex (including Binhex/Hotio), Jellyfin, Emby, qBittorrent, SABnzbd, NZBGet, Transmission, and Gluetun VPN sidecar containers, read API keys server-side, and compute exact Unraid path mappings automatically. Note: mounting /var/run/docker.sock with Mode="ro" does not restrict Docker API requests — while mounted, the direct socket grants host-level Docker control. Once setup finishes (or if you prefer using MUSE_DOCKER_HOST with a read-only docker-socket-proxy), delete the Docker Socket Path entry in this template and click Apply so the direct socket is no longer mounted.
+
+4. Permissions (PUID / PGID / UMASK):
+   Runs via the container entrypoint with PUID=99 (nobody), PGID=100 (users), and UMASK=002 so appdata and imported media files have native Unraid share permissions for shared hardlinks.</Requires>
   <ExtraSearchTerms>muse 360 muse360 arr sonarr radarr lidarr seerr overseerr jellyseerr tautulli plex jellyfin emby plexamp movies tv music anime flac quality collections requests analytics media manager homelab</ExtraSearchTerms>
-  <Changes>2026-12-11
+  <Changes>2026-12-12
+- Replaced static --user 99:100 ExtraParams with native PUID (99), PGID (100), and UMASK (002) environment variables handled by the container entrypoint.
+- Added optional temporary read-only /var/run/docker.sock mount (and advanced MUSE_DOCKER_HOST socket-proxy option) for 1-Click Docker Auto-Setup in the First-Time Setup Wizard, with automatic post-setup removal reminders.
+
+2026-12-11
 - Removed pinned version and development Branch entries so Unraid always installs and pulls ghcr.io/adamtaylor152/muse:latest directly.
 - Existing installations previously pinned to 0.1.254 or main should edit the container's Repository field in Unraid to ghcr.io/adamtaylor152/muse:latest so updates track latest.
 
@@ -69,12 +76,17 @@ Note: Muse 360 application code is licensed under PolyForm Noncommercial 1.0.0 (
   <!-- Paths -->
   <Config Name="Config / Appdata Path" Target="/config" Default="/mnt/user/appdata/muse360/config" Mode="rw" Description="Persistent configuration directory (stores auto-generated secret.key and settings backups)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/muse360/config</Config>
   <Config Name="Cache Path" Target="/cache" Default="/mnt/user/appdata/muse360/cache" Mode="rw" Description="Persistent cache directory for downloaded posters, backdrops, album art, and actor photos." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/muse360/cache</Config>
-  <Config Name="Media &amp; Downloads Path" Target="/media" Default="/mnt/user/data" Mode="rw" Description="Unified root share containing your media library and downloads (e.g. /mnt/user/data). Keeping media and downloads on the same mount enables instant zero-space hardlinks." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/data</Config>
+  <Config Name="Media &amp; Downloads Path" Target="/media" Default="/mnt/user/data" Mode="rw" Description="Unified root share containing your media library and downloads (e.g. /mnt/user/data). Keeping media and downloads on the same /mnt/user mount (without mixing /mnt/cache) enables instant zero-space hardlinks." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/data</Config>
+  <Config Name="Docker Socket (Temporary Setup Only)" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="ro" Description="Optional temporary mount for 1-click Docker Auto-Setup in the Setup Wizard (auto-detects sibling *arr, Plex, Prowlarr, and download client containers &amp; exact Unraid paths). Note: Mode='ro' does not restrict Docker API requests and an accessible direct socket provides host-level Docker control. Delete this Path entry and click Apply once first-time setup completes (or if using MUSE_DOCKER_HOST)." Type="Path" Display="always" Required="false" Mask="false">/var/run/docker.sock</Config>
 
   <!-- General Variables -->
   <Config Name="Time Zone" Target="TZ" Default="America/Chicago" Mode="" Description="IANA time zone (e.g. America/New_York, America/Chicago, Europe/London, UTC) so release calendars and 'aired today' match your local day." Type="Variable" Display="always" Required="false" Mask="false">America/Chicago</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID for file ownership (Unraid standard: 99 = nobody)." Type="Variable" Display="always" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID for file ownership (Unraid standard: 100 = users)." Type="Variable" Display="always" Required="false" Mask="false">100</Config>
 
   <!-- Advanced / Optional Variables -->
+  <Config Name="UMASK" Target="UMASK" Default="002" Mode="" Description="File creation mask (002 = group-writable for shared Unraid media/download hardlinks; 000 also supported)." Type="Variable" Display="advanced" Required="false" Mask="false">002</Config>
+  <Config Name="Docker Socket Proxy URL" Target="MUSE_DOCKER_HOST" Default="" Mode="" Description="Optional alternative to mounting /var/run/docker.sock: point at a read-only tecnativa/docker-socket-proxy URL (e.g. http://docker-socket-proxy:2375), and delete the direct Docker Socket Path mapping above and click Apply." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Encryption Secret Key" Target="MUSE_SECRET_KEY" Default="" Mode="" Description="Optional 32-byte key (base64 or hex) used to encrypt stored Plex, indexer, and download client credentials. Leave blank to auto-generate and persist in /config/secret.key." Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Shared Metadata Aggregator URL" Target="MUSE_AGGREGATOR_URL" Default="https://api.ajtaylor.net" Mode="" Description="Shared cloud metadata cache URL (default https://api.ajtaylor.net) so Muse 360 works out of the box without personal API keys. Set to 'off' to query TMDB/OMDb directly using your own keys." Type="Variable" Display="advanced" Required="false" Mask="false">https://api.ajtaylor.net</Config>
   <Config Name="TMDB API Key" Target="TMDB_API_KEY" Default="" Mode="" Description="Optional personal The Movie Database (TMDB) API key (also configurable inside Muse 360 Settings)." Type="Variable" Display="advanced" Required="false" Mask="true"/>
