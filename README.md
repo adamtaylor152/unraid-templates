@@ -206,8 +206,9 @@ Rather than relying on a single brittle upstream ID, Muse 360 assigns every work
 2. **Install Muse360 from Apps:** Search for **Muse360** in Unraid Community Applications (or install directly from [`templates/muse360.xml`](https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/templates/muse360.xml)). The template always tracks `ghcr.io/adamtaylor152/muse:latest` (multi-arch `amd64`/`arm64`).
 3. **Configure Required Settings:**
    - **`DATABASE_URL`**: `postgres://muse:muse@<unraid-ip>:5432/muse` (migrations run automatically on first boot).
-   - **`/media`**: Map your unified root share (e.g. `/mnt/user/data`) containing both downloads and media folders for instant, zero-space atomic hardlinks.
-   - **Permissions**: The template passes `--user 99:100` (`nobody:users`) out of the box so appdata and imported media files have native Unraid share permissions.
+   - **`/media`**: Map your unified root share (e.g. `/mnt/user/data`) containing both downloads and media folders for instant, zero-space atomic hardlinks (avoid mixing `/mnt/user` and `/mnt/cache`).
+   - **Permissions (`PUID`, `PGID`, `UMASK`)**: Defaults to Unraid’s standard `PUID=99` (`nobody`), `PGID=100` (`users`), and `UMASK=002` so appdata and imported media files have native Unraid share permissions.
+   - **1-Click Docker Auto-Setup (Optional, Temporary)**: The template mounts `/var/run/docker.sock` read-only so the Setup Wizard can auto-detect sibling Sonarr, Radarr, Lidarr, Prowlarr, Jackett, Plex (including Binhex/Hotio), Jellyfin, Emby, qBittorrent, SABnzbd, NZBGet, Transmission, and Gluetun VPN sidecars and compute exact Unraid path mappings. Once setup finishes, delete the Docker Socket path mapping and click **Apply** (or use `MUSE_DOCKER_HOST` with a read-only `docker-socket-proxy`).
 4. **Open Muse 360:** Click **WebUI** (default `http://<unraid-ip>:4000`).
 
 ---
