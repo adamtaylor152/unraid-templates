@@ -57,15 +57,15 @@ Note: Muse 360 application code is licensed under PolyForm Noncommercial 1.0.0 (
 - Initial Unraid Community Applications release for Muse 360 v0.1.254.
 - Multi-arch GHCR container image (linux/amd64 and linux/arm64) with bundled postgresql17-client (pg_dump/pg_restore backups), ffmpeg/ffprobe (MediaInfo), chromaprint (fpcalc acoustic fingerprinting), and tzdata.
 - Includes Living-Room Cinema UI, Mobile PWA, Library Import v2, Naming Studio 2.0, Streaming QoS throttling, Interactive Subtitle Manager, Franchise auto-sync, redesigned Settings screens, Smart Collections, Watch Analytics, Leaving Soon retention, and Music discography management.</Changes>
-  <Photo>https://muse360.tv/assets/og-card.jpg</Photo>
-  <Screenshot>https://muse360.tv/assets/screenshots/01-home-cinema.png</Screenshot>
-  <Screenshot>https://muse360.tv/assets/screenshots/02-title-detail.png</Screenshot>
-  <Screenshot>https://muse360.tv/assets/screenshots/03-quality-targets.png</Screenshot>
-  <Screenshot>https://muse360.tv/assets/screenshots/04-downloads-queue.png</Screenshot>
-  <Screenshot>https://muse360.tv/assets/screenshots/05-requests-household.png</Screenshot>
-  <Screenshot>https://muse360.tv/assets/screenshots/06-stats-analytics.png</Screenshot>
-  <Screenshot>https://muse360.tv/assets/screenshots/07-mobile-pwa.png</Screenshot>
-  <Screenshot>https://muse360.tv/assets/screenshots/08-music-library.png</Screenshot>
+  <Photo>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/shared-og-card-photo.jpg</Photo>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot-2.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot-3.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot-4.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot-5.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot-6.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot-7.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/adamtaylor152/unraid-templates/main/icons/muse360-screenshot-8.png</Screenshot>
 
   <!-- Port -->
   <Config Name="WebUI Port" Target="4000" Default="4000" Mode="tcp" Description="HTTP port for the Muse 360 web interface and API." Type="Port" Display="always" Required="true" Mask="false">4000</Config>
